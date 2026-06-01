@@ -29,7 +29,6 @@ const nextConfig = {
 
   // ─── SWC minification ─────────────────────────────────────────
   // Uses Next.js built-in Rust compiler. Faster than Terser.
-  swcMinify: true,
 
   // ─── Environment variables exposed to the browser ─────────────
   // NEXT_PUBLIC_* vars in .env.local are already auto-exposed.

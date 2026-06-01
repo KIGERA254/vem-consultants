@@ -8,7 +8,6 @@
 // ============================================================
 
 import { useRef } from "react";
-import Link from "next/link";
 import {
   motion,
   useScroll,
@@ -23,7 +22,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { brand, heroCTAs, stats, contact } from "@/data/site";
+import { stats, contact } from "@/data/site";
 import { whatsappHref } from "@/data/site";
 import Button from "@/components/ui/Button";
 
@@ -59,7 +58,7 @@ const scaleIn: Variants = {
 const TRUST_ITEMS = [
   "10+ Years Experience",
   "200+ Clients Served",
-  "East Africa's Trusted Advisors",
+  "East Africa&apos;s Trusted Advisors",
 ];
 
 // ─── Sub-components ───────────────────────────────────────────
@@ -268,7 +267,7 @@ export default function Hero() {
                     className="h-3 w-3 fill-accent-400 text-accent-400"
                     aria-hidden="true"
                   />
-                  East Africa's Premier Consulting Firm
+                  East Africa&apos;s Premier Consulting Firm
                   <Star
                     className="h-3 w-3 fill-accent-400 text-accent-400"
                     aria-hidden="true"

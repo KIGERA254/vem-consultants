@@ -43,13 +43,13 @@ import Button                            from "@/components/ui/Button";
 
 const contactSchema = z.object({
   name: z
-    .string({ required_error: "Your name is required." })
+    .string({ message: "Your name is required." })
     .min(2,  "Name must be at least 2 characters.")
     .max(80, "Name must be 80 characters or fewer.")
     .trim(),
 
   email: z
-    .string({ required_error: "Email address is required." })
+    .string({ message: "Email address is required." })
     .email("Please enter a valid email address.")
     .max(254, "Email address is too long.")
     .trim(),
@@ -67,7 +67,7 @@ const contactSchema = z.object({
     .or(z.literal("")),
 
   message: z
-    .string({ required_error: "Please include a message." })
+    .string({ message: "Please include a message." })
     .min(10,   "Message must be at least 10 characters.")
     .max(2000, "Message must be 2 000 characters or fewer.")
     .trim(),
@@ -367,13 +367,13 @@ export default function Contact() {
             variants={fadeUp}
             className="section-title-light"
           >
-            Let's start a{" "}
+            Let&apos;s start a{" "}
             <span className="text-accent-400">conversation</span>
           </motion.h2>
 
           <motion.p variants={fadeUp} className="section-subtitle-light mx-auto">
-            Tell us about your business and what you're trying to achieve.
-            We'll respond within one business day.
+            Tell us about your business and what you&apos;re trying to achieve.
+            We&apos;ll respond within one business day.
           </motion.p>
         </motion.div>
 
@@ -631,7 +631,7 @@ export default function Contact() {
                         {...register("message")}
                         id="contact-message"
                         rows={5}
-                        placeholder="Tell us about your business and what you're looking to achieve…"
+                        placeholder="Tell us about your business and what you&apos;re looking to achieve…"
                         aria-required="true"
                         aria-invalid={!!errors.message}
                         aria-describedby="char-count"
@@ -668,7 +668,7 @@ export default function Contact() {
                   >
                     Privacy Policy
                   </a>
-                  . We'll never share your information with third parties.
+                  . We&apos;ll never share your information with third parties.
                 </p>
 
                 {/* ── Submit ────────────────────────────────── */}

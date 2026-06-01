@@ -13,14 +13,13 @@ import {
   X,
   Phone,
   Mail,
-  MessageCircle,
   ChevronRight,
   MapPin,
   Clock,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { nav, contact, brand, businessHours, socials } from "@/data/site";
+import { nav, contact, brand, businessHours } from "@/data/site";
 import { whatsappHref } from "@/data/site";
 import Button from "@/components/ui/Button";
 

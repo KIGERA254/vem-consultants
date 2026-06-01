@@ -18,13 +18,13 @@ import { sendContactEmail }           from "@/lib/email";
 
 const contactSchema = z.object({
   name: z
-    .string({ required_error: "Name is required." })
+    .string({ message: "Name is required." })
     .min(2,   "Name must be at least 2 characters.")
     .max(80,  "Name must be 80 characters or fewer.")
     .trim(),
 
   email: z
-    .string({ required_error: "Email address is required." })
+    .string({ message: "Email address is required." })
     .email("Please enter a valid email address.")
     .max(254, "Email address is too long.")
     .toLowerCase()
@@ -49,7 +49,7 @@ const contactSchema = z.object({
     .or(z.literal("")),
 
   message: z
-    .string({ required_error: "A message is required." })
+    .string({ message: "A message is required." })
     .min(10,   "Message must be at least 10 characters.")
     .max(2000, "Message must be 2 000 characters or fewer.")
     .trim(),
@@ -217,8 +217,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   // 5️⃣  Zod validation
-  let payload: ContactPayload;
-
   const result = contactSchema.safeParse(rawBody);
 
   if (!result.success) {
@@ -230,7 +228,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  payload = result.data;
+  const payload: ContactPayload = result.data;
 
   // 6️⃣  Sanitise optional fields — convert empty strings to undefined
   const emailData = {

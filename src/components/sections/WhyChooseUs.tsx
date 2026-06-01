@@ -39,10 +39,6 @@ const fadeUp: Variants = {
   show:   { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const fadeLeft: Variants = {
-  hidden: { opacity: 0, x: -32 },
-  show:   { opacity: 1, x: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
-};
 
 const scaleIn: Variants = {
   hidden: { opacity: 0, scale: 0.85 },
@@ -237,7 +233,7 @@ function TestimonialCard({
 
       {/* Quote text */}
       <blockquote className="relative z-10 mt-3 mb-4 text-sm italic leading-relaxed text-white/65">
-        "{testimonial.quote}"
+        &quot;{testimonial.quote}&quot;
       </blockquote>
 
       {/* Attribution */}
@@ -367,7 +363,7 @@ export default function WhyChooseUs() {
             variants={fadeUp}
             className="section-subtitle-light mx-auto"
           >
-            Great consulting is about more than advice. It's about partnership,
+            Great consulting is about more than advice. It&apos;s about partnership,
             accountability, and results that actually show up in your numbers.
           </motion.p>
 
