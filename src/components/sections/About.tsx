@@ -8,7 +8,6 @@
 
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   motion,
   useInView,
@@ -37,10 +36,6 @@ const containerVariants: Variants = {
   show: { transition: { staggerChildren: 0.13, delayChildren: 0.1 } },
 };
 
-const slideLeft: Variants = {
-  hidden: { opacity: 0, x: -48 },
-  show:   { opacity: 1, x: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
-};
 
 const slideRight: Variants = {
   hidden: { opacity: 0, x: 48 },
@@ -56,8 +51,7 @@ const fadeUp: Variants = {
 
 function useAnimatedCounter(
   target: number,
-  inView: boolean,
-  duration = 1.8,
+  inView: boolean
 ) {
   const motionVal = useMotionValue(0);
   const spring    = useSpring(motionVal, {
@@ -184,10 +178,10 @@ function QuoteCard() {
       />
 
       <p className="relative z-10 text-sm italic leading-relaxed text-neutral-700">
-        "We built VEM Consultants because we saw too many great businesses
+        &quot;We built VEM Consultants because we saw too many great businesses
         across East Africa held back by a lack of access to quality strategic
         advice. Our mission is simple: give every ambitious organisation the
-        expertise they need to thrive."
+        expertise they need to thrive.&quot;
       </p>
 
       <div className="relative z-10 mt-4 flex items-center gap-3">
@@ -279,7 +273,7 @@ export default function About() {
               className="section-subtitle mt-4 mb-6"
             >
               Founded in {brand.foundedYear} and headquartered in Nairobi, VEM
-              Consultants has grown into one of East Africa's most trusted
+              Consultants has grown into one of East Africa&apos;s most trusted
               strategic advisory firms — helping founders, boards, and
               leadership teams navigate complexity and unlock growth.
             </motion.p>

@@ -71,7 +71,7 @@ function DynamicIcon({
 
 function ServiceCard({
   service,
-  index,
+
   isHovered,
   onHover,
   onLeave,
@@ -416,7 +416,7 @@ export default function Services() {
               Not sure which service fits your needs?
             </p>
             <p className="mt-1 text-sm text-neutral-500">
-              Book a free 30-minute discovery call and we'll point you in the right direction.
+              Book a free 30-minute discovery call and we&apos;ll point you in the right direction.
             </p>
           </div>
 

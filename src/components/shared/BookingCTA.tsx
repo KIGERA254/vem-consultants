@@ -344,7 +344,7 @@ function MinimalCTA({
   secondaryLabel,
   secondaryHref,
   inView,
-}: Required<Omit<BookingCTAProps, "variant" | "className" | "showContactMethods">> & { inView: boolean }) {
+}: Required<Omit<BookingCTAProps, "variant" | "className">> & { inView: boolean }) {
   return (
     <motion.div
       variants={containerAnim}
@@ -427,10 +427,7 @@ export default function BookingCTA({
         {variant === "gradient" && <GradientCTA {...sharedProps} />}
         {variant === "light"    && <LightCTA    {...sharedProps} />}
         {variant === "minimal"  && (
-          <MinimalCTA
-            {...sharedProps}
-            showContactMethods={showContactMethods}
-          />
+          <MinimalCTA {...sharedProps} />
         )}
       </div>
     </section>
